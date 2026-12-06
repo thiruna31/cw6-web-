@@ -1,0 +1,17 @@
+Thirunavukkarasu Palaniappa — CW-06 — Graduate
+Reflection draft: review and adapt to your own experience before submission.
+
+1. Component design and reusability
+I separated the counter from the produce explorer because they have different responsibilities. List only displays items, so it could also display a shopping list with the same data structure. If the search logic fails, I can inspect FilteredList without changing the counter. This separation also makes individual behavior easier to test.
+
+2. State and props
+Counter owns its count, while List receives items through props. Props are read-only from the receiving component's perspective. I used the functional form of setState because an increment depends on the previous count. Direct mutation does not schedule a React update and can produce inconsistent output. React may batch updates, so reading the pending state through an updater is safer.
+
+3. Asset organization
+With 50 components I would group related files by feature, such as features/produce and features/counter, with shared components in components/shared. I would keep PascalCase component names, colocate tests and component styles, and put reusable pure functions in utils. Shared design tokens and images would have separate styles and assets folders. This keeps feature changes local without creating unnecessary abstractions.
+
+4. DOM and reconciliation
+Direct DOM methods can be useful for a small isolated update, but they require explicit synchronization between data and the screen. React lets me describe the UI from state. When the counter changes, React computes new output, reconciles it with the previous output and commits necessary DOM changes. Rendering does not necessarily imply a DOM mutation. React adds computation overhead, so I would measure performance rather than assume it is faster. Manual changes to React-managed nodes can conflict with later commits.
+
+5. Accessibility and learning
+The search field has a visible label, the category control describes its current selection, and a status region reports the result count or empty state. Visible keyboard focus and responsive layout help users navigate. I would verify keyboard operation and screen-reader behavior rather than assume the library guarantees accessibility. Beginners may find state ownership and reconciliation confusing; tracing one search event from state to filtered props to List makes the process more concrete.
