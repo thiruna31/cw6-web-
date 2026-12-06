@@ -1,17 +1,25 @@
-Thirunavukkarasu Palaniappa — CW-06 — Graduate
-Reflection draft: review and adapt to your own experience before submission.
+# CW-06 – JavaScript React: Reflection Responses
 
-1. Component design and reusability
-I separated the counter from the produce explorer because they have different responsibilities. List only displays items, so it could also display a shopping list with the same data structure. If the search logic fails, I can inspect FilteredList without changing the counter. This separation also makes individual behavior easier to test.
+**Name:** Thirunavukkarasu Palaniappa  
+**Level:** Graduate  
+**Project:** Fresh Harvest
 
-2. State and props
-Counter owns its count, while List receives items through props. Props are read-only from the receiving component's perspective. I used the functional form of setState because an increment depends on the previous count. Direct mutation does not schedule a React update and can produce inconsistent output. React may batch updates, so reading the pending state through an updater is safer.
+### 1. Component Design and Reusability
 
-3. Asset organization
-With 50 components I would group related files by feature, such as features/produce and features/counter, with shared components in components/shared. I would keep PascalCase component names, colocate tests and component styles, and put reusable pure functions in utils. Shared design tokens and images would have separate styles and assets folders. This keeps feature changes local without creating unnecessary abstractions.
+Breaking the application into smaller components made the code easier to understand and manage. Instead of writing everything in App.js, I used separate components for displaying text, counting, listing items, and filtering produce. For example, the List component can easily be reused in another application, such as a shopping list. If there is a problem with the search functionality, I can focus on FilteredList without affecting the Counter component. This approach makes debugging easier and helps maintain the application as it grows.
 
-4. DOM and reconciliation
-Direct DOM methods can be useful for a small isolated update, but they require explicit synchronization between data and the screen. React lets me describe the UI from state. When the counter changes, React computes new output, reconciles it with the previous output and commits necessary DOM changes. Rendering does not necessarily imply a DOM mutation. React adds computation overhead, so I would measure performance rather than assume it is faster. Manual changes to React-managed nodes can conflict with later commits.
+### 2. State vs Props in UI Management
 
-5. Accessibility and learning
-The search field has a visible label, the category control describes its current selection, and a status region reports the result count or empty state. Visible keyboard focus and responsive layout help users navigate. I would verify keyboard operation and screen-reader behavior rather than assume the library guarantees accessibility. Beginners may find state ownership and reconciliation confusing; tracing one search event from state to filtered props to List makes the process more concrete.
+State and props serve different purposes in React. State is managed within a component, while props are used to pass information from a parent component to a child component. In my project, Counter manages its own count, while List receives produce items through props. I used the functional form of setState() because the new count depends on the previous value. Directly modifying state does not notify React that an update is needed. Using setState() also helps handle situations where React batches multiple updates, making the counter more reliable.
+
+### 3. Asset Organization and Scalability
+
+If my application grew to include 50 components, keeping all the files in one folder would make development and maintenance difficult. I would organize the components into separate folders based on their functionality, such as counter, produce, and shared components. I would continue using PascalCase for component names and keep related CSS and test files close to their components. Common functions, images, and global styles would have their own folders. This structure would make it easier to locate files, introduce new features, and collaborate with other developers.
+
+### 4. DOM vs React's Virtual DOM
+
+Traditional JavaScript allows developers to update HTML elements directly using methods such as document.getElementById(). Although this works well for simple tasks, managing many updates manually can become complicated. React provides a more organized approach by allowing developers to describe how the interface should look based on the current state. For example, when the counter increases, React compares the previous and new UI descriptions and applies the necessary changes to the actual DOM. However, this does not mean React is always faster than direct DOM manipulation. Performance depends on the application, and actual measurements are needed to make a fair comparison.
+
+### 5. UI/UX Decisions for Learning and Accessibility
+
+While designing Fresh Harvest, I wanted the interface to be simple and easy to navigate. I included a clearly labeled search field, category dropdown, reset button, and result count so users can understand what is happening when they interact with the application. I also used consistent colors, readable text, responsive styling, and visible keyboard focus. These features can improve usability, especially for people who rely on keyboard navigation or assistive technology. However, I would still test the application with a screen reader to identify possible accessibility issues. For beginners learning React, understanding state, props, and rendering can initially be challenging. Working through practical examples like the counter and produce filters makes these concepts easier to understand.
